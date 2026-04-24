@@ -1,0 +1,11 @@
+spring:
+    config:
+        import: optional:file:.env[.properties]
+    application:
+        name: solaces-rest-gql
+    datasource:
+        url: ${DATABASE_URL}
+        username: ${DATABASE_USERNAME}
+        password: ${DATABASE_PASSWORD}
+    jpa:
+        show-sql: true
