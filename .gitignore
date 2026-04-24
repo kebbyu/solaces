@@ -33,4 +33,4 @@ build/
 .vscode/
 
 ### LOCAL ENV ###
-.env/
+.env
