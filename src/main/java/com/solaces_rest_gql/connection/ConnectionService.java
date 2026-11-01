@@ -1,10 +1,8 @@
-package com.example.solaces_rest_gql.services;
+package com.solaces_rest_gql.connection;
 
 import org.springframework.stereotype.Service;
 
-import com.example.solaces_rest_gql.entities.Connection;
-import com.example.solaces_rest_gql.entities.User;
-import com.example.solaces_rest_gql.repositories.ConnectionRepository;
+import com.solaces_rest_gql.user.User;
 
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;

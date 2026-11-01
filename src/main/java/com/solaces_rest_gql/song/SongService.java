@@ -1,12 +1,10 @@
-package com.example.solaces_rest_gql.services;
+package com.solaces_rest_gql.song;
 
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
 
-import com.example.solaces_rest_gql.entities.Song;
-import com.example.solaces_rest_gql.entities.User;
-import com.example.solaces_rest_gql.repositories.SongRepository;
+import com.solaces_rest_gql.user.User;
 
 import lombok.AllArgsConstructor;
 

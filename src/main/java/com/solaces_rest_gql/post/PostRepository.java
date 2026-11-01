@@ -1,10 +1,9 @@
-package com.example.solaces_rest_gql.repositories;
+package com.solaces_rest_gql.post;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
-import com.example.solaces_rest_gql.entities.Post;
-import com.example.solaces_rest_gql.entities.User;
+import com.solaces_rest_gql.user.User;
 
 
 public interface PostRepository extends CrudRepository<Post, Long> {

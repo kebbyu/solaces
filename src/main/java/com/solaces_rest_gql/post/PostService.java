@@ -1,12 +1,10 @@
-package com.example.solaces_rest_gql.services;
+package com.solaces_rest_gql.post;
 
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
 
-import com.example.solaces_rest_gql.entities.Post;
-import com.example.solaces_rest_gql.entities.User;
-import com.example.solaces_rest_gql.repositories.PostRepository;
+import com.solaces_rest_gql.user.User;
 
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;

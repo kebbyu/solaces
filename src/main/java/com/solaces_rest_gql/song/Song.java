@@ -1,5 +1,6 @@
-package com.example.solaces_rest_gql.entities;
+package com.solaces_rest_gql.song;
 
+import com.solaces_rest_gql.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -1,9 +1,8 @@
-package com.example.solaces_rest_gql.repositories;
+package com.solaces_rest_gql.connection;
 
 import org.springframework.data.repository.CrudRepository;
 
-import com.example.solaces_rest_gql.entities.Connection;
-import com.example.solaces_rest_gql.entities.User;
+import com.solaces_rest_gql.user.User;
 
 
 public interface ConnectionRepository extends CrudRepository<Connection, Long> {
