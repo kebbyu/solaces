@@ -1,7 +1,8 @@
 package com.solaces_rest_gql.user;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -11,14 +12,25 @@ import lombok.AllArgsConstructor;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     /* Fetch Operations */
-    public Iterable<User> fetchAllUsers() {
-        return userRepository.findAll();
+    public List<UserDto> fetchAllUsers(String sort) {
+        if (sort.equalsIgnoreCase("")) {
+            return userRepository.findAll()
+                .stream()
+                .map(userMapper::toDto)
+                .toList();
+        }
+        return userRepository.findAll(Sort.by(sort))
+            .stream()
+            .map(userMapper::toDto)
+            .toList();
     }
 
-    public User fetchUserById(Long id) {
-        return userRepository.findById(id).orElseThrow();
+    public UserDto fetchUserById(Long id) {
+        var user = userRepository.findById(id).orElseThrow();
+        return userMapper.toDto(user);
     }
 
     /* Update Operations */
@@ -45,11 +57,11 @@ public class UserService {
         userRepository.save(user);
     }
 
-    public void addUser(String username, String password) {
+    public void addUser(String username, String password, String email) {
         var user = User.builder()
             .username(username)
             .password(password)
-            .timeCreated(LocalDateTime.now().toString())
+            .email(email)
             .build();
         userRepository.save(user);
     }

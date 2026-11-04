@@ -1,26 +1,21 @@
 package com.solaces_rest_gql.user;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.solaces_rest_gql.connection.Connection;
 import com.solaces_rest_gql.post.Post;
 import com.solaces_rest_gql.song.Song;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -44,8 +39,9 @@ public class User {
     @Column(name="email")
     private String email;
 
-    @Column(name="time_created")
-    private String timeCreated;
+    @Column(name="created_at")
+    @CreationTimestamp
+    private LocalDateTime createdAt;
 
     @Column(name="avatar_reference")
     private String avatarReference;
@@ -80,7 +76,4 @@ public class User {
         songs.remove(song);
         song.setUser(null);
     }
-
-    @OneToOne(mappedBy="user")
-    private Connection connection;
 }

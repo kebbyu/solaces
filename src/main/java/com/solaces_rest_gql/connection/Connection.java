@@ -1,20 +1,15 @@
 package com.solaces_rest_gql.connection;
 
 import com.solaces_rest_gql.user.User;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -29,14 +24,18 @@ public class Connection {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="following_id")
-    private Long followingId;
-
-    @Column(name="mutual")
-    private boolean mutual;
-
-    @OneToOne
-    @JoinColumn(name="user_id")
+    // follower_id is the User who is following
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="follower_id")
     @ToString.Exclude
-    private User user;
+    private User follower;
+
+    // following_id is the User who is being followed
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="following_id")
+    @ToString.Exclude
+    private User following;
+
+    @Column(name="created_at")
+    private LocalDateTime createdAt;
 }

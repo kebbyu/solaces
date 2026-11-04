@@ -1,13 +1,12 @@
 package com.solaces_rest_gql.connection;
 
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.solaces_rest_gql.user.User;
+import java.util.List;
 
 
-public interface ConnectionRepository extends CrudRepository<Connection, Long> {
-    Iterable<Connection> findByUser(User user);
-    Iterable<Connection> findByFollowingId(Long followingId);
-    Iterable<Connection> findByUserAndFollowingId(User user, Long followingId);
-    Iterable<Connection> deleteByUserAndFollowingId(User user, Long followingId);
+public interface ConnectionRepository extends JpaRepository<Connection, Long> {
+    List<Connection> findByFollowerId(Long followerId);
+    List<Connection> findByFollowingId(Long followingId);
+    void deleteByFollowerIdAndFollowingId(Long followingId, Long followerId);
 }

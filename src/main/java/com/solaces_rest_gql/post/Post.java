@@ -16,6 +16,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.time.LocalDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -37,6 +39,6 @@ public class Post {
     @ToString.Exclude
     private User user;
 
-    @Column(name="time_created")
-    private String timeCreated;
+    @Column(name="created_at")
+    private LocalDateTime createdAt;
 }
