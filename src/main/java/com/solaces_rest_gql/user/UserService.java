@@ -2,6 +2,12 @@ package com.solaces_rest_gql.user;
 
 import java.util.List;
 
+import com.solaces_rest_gql.user.dtos.ChangePasswordRequest;
+import com.solaces_rest_gql.user.dtos.CreateUserRequest;
+import com.solaces_rest_gql.user.dtos.UpdateUserRequest;
+import com.solaces_rest_gql.user.dtos.UserDto;
+import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
+import com.solaces_rest_gql.user.exceptions.UserPasswordMismatchException;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -16,12 +22,6 @@ public class UserService {
 
     /* Fetch Operations */
     public List<UserDto> fetchAllUsers(String sort) {
-        if (sort.equalsIgnoreCase("")) {
-            return userRepository.findAll()
-                .stream()
-                .map(userMapper::toDto)
-                .toList();
-        }
         return userRepository.findAll(Sort.by(sort))
             .stream()
             .map(userMapper::toDto)
@@ -29,7 +29,7 @@ public class UserService {
     }
 
     public UserDto fetchUserById(Long id) {
-        var user = userRepository.findById(id).orElseThrow();
+        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
         return userMapper.toDto(user);
     }
 
@@ -37,38 +37,46 @@ public class UserService {
     public void updateAvatar() {}
 
     @Transactional
-    public void updateBio(String bio, Long id) {
-        var user = userRepository.findById(id).orElseThrow();
-        user.setBio(bio);
+    public UserDto updateUser(Long id, UpdateUserRequest request) {
+        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+        userMapper.update(request, user);
         userRepository.save(user);
+        return userMapper.toDto(user);
     }
+//
+//    @Transactional
+//    public void updateBio(String bio, Long id) {
+//        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+//        user.setBio(bio);
+//        userRepository.save(user);
+//    }
+//
+//    @Transactional
+//    public void updateUsername(String username, Long id) {
+//        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+//        user.setUsername(username);
+//        userRepository.save(user);
+//    }
 
     @Transactional
-    public void updateUsername(String username, Long id) {
-        var user = userRepository.findById(id).orElseThrow();
-        user.setUsername(username);
+    public void updatePassword(Long id, ChangePasswordRequest request) {
+        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
+        if (!user.getPassword().equals(request.getOldPassword())) {
+            throw new UserPasswordMismatchException();
+        }
+        user.setPassword(request.getNewPassword());
         userRepository.save(user);
     }
 
-    @Transactional
-    public void updatePassword(String password, Long id) {
-        var user = userRepository.findById(id).orElseThrow();
-        user.setPassword(password);
+    public UserDto addUser(CreateUserRequest request) {
+        var user = userMapper.toEntity(request);
         userRepository.save(user);
-    }
-
-    public void addUser(String username, String password, String email) {
-        var user = User.builder()
-            .username(username)
-            .password(password)
-            .email(email)
-            .build();
-        userRepository.save(user);
+        return userMapper.toDto(user);
     }
 
     /* Remove Operations */
     public void deleteUser(Long id) {
-        var user = userRepository.findById(id).orElseThrow();
+        var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
         userRepository.delete(user);
     }
 }

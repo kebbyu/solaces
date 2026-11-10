@@ -12,11 +12,5 @@ public class SolacesRestGqlApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(SolacesRestGqlApplication.class, args);
-//		var userService = context.getBean(UserService.class);
-//		System.out.println(userService.fetchAllUsers());
-		// var connectionService = context.getBean(ConnectionService.class);var
-//		var user = userService.fetchUserById(1L);
-//		var postService = context.getBean(PostService.class);
-//		System.out.println(postService.fetchUserPosts(user));
 	}
 }

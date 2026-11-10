@@ -1,6 +1,5 @@
-package com.solaces_rest_gql.user;
+package com.solaces_rest_gql.user.dtos;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,6 +15,5 @@ public class UserDto {
     private LocalDateTime createdAt;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String bio;
-    private String connections;
 
 }

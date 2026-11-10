@@ -28,7 +28,7 @@ public class PostService {
         var post = Post.builder()
             .body(body)
             .user(user)
-            .timeCreated(LocalDateTime.now().toString())
+            .createdAt(LocalDateTime.now())
             .build();
         
         postRepository.save(post);

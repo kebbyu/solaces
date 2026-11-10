@@ -34,7 +34,7 @@ public class SongService {
             .cover(cover)
             .length(length)
             .user(user)
-            .timeCreated(LocalDateTime.now().toString())
+            .createdAt(LocalDateTime.now())
             .build();
         songRepository.save(song);
     }
