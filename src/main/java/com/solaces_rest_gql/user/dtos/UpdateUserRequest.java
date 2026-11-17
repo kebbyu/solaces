@@ -9,4 +9,6 @@ public class UpdateUserRequest {
     private String username;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String email;
+    private String bio;
+    private String avatarReference;
 }

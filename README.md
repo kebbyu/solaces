@@ -2,8 +2,9 @@
 This is the backend service for Solaces web application.
 
 ## Tech Stack
-- Springboot
+- SpringBoot
 - MySQL
+- JDK 21
 
 ## Set Up
 1. Create .env file in the root directory of this project.
@@ -20,3 +21,4 @@ DATABASE_URL
 DATABASE_USERNAME
 DATABASE_PASSWORD
 ```
+5. localhost:8080/swagger-ui.html to view REST API documentation

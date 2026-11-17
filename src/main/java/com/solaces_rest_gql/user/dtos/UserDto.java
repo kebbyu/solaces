@@ -2,12 +2,12 @@ package com.solaces_rest_gql.user.dtos;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @AllArgsConstructor
-@Getter
+@Data
 public class UserDto {
     private Long id;
     private String username;
@@ -15,5 +15,4 @@ public class UserDto {
     private LocalDateTime createdAt;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String bio;
-
 }

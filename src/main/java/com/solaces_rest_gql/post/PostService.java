@@ -1,10 +1,16 @@
 package com.solaces_rest_gql.post;
 
-import java.time.LocalDateTime;
+import java.util.List;
 
-import org.springframework.stereotype.Service;
-
+import com.solaces_rest_gql.post.dtos.CreatePostRequest;
+import com.solaces_rest_gql.post.dtos.PostDto;
+import com.solaces_rest_gql.post.dtos.UpdatePostRequest;
+import com.solaces_rest_gql.post.exceptions.PostNotFoundException;
 import com.solaces_rest_gql.user.User;
+import com.solaces_rest_gql.user.UserRepository;
+import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
@@ -13,37 +19,38 @@ import lombok.AllArgsConstructor;
 @Service
 public class PostService {
     private final PostRepository postRepository;
+    private final PostMapper postMapper;
+    private final UserRepository userRepository;
 
     //Fetch post
-    public Iterable<Post> fetchAllPosts() {
-        return postRepository.findAll();
-    }
-
-    public Iterable<Post> fetchUserPosts(User user) {
-        return postRepository.findByUser(user);
+    public List<PostDto> fetchPosts(String sort, List<Long> userIds) {
+        var posts = postRepository.findByUsers(userIds);
+        return postMapper.toDto(posts);
     }
 
     //Add post
-    public void addPost(String body, User user) {
-        var post = Post.builder()
-            .body(body)
-            .user(user)
-            .createdAt(LocalDateTime.now())
-            .build();
-        
+    @Transactional
+    public PostDto addPost(CreatePostRequest request) {
+        Long userId = request.getPostUserDto().getId();
+        User user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
+        Post post = postMapper.toEntity(request);
+        post.setUser(user);
         postRepository.save(post);
+        return postMapper.toDto(post);
     }
 
     //Remove post
     public void deletePost(Long id) {
-        postRepository.deleteById(id);
+        var post = postRepository.findById(id).orElseThrow(PostNotFoundException::new);
+        postRepository.delete(post);
     }
     
     //Update post
     @Transactional
-    public void updatePost(String body, Long postId) {
-        var post = postRepository.findById(postId).orElseThrow();
-        post.setBody(body);
+    public PostDto updatePost(Long id, UpdatePostRequest request) {
+        var post = postRepository.findById(id).orElseThrow(PostNotFoundException::new);
+        post.setBody(request.getBody());
         postRepository.save(post);
+        return postMapper.toDto(post);
     }
 }
