@@ -22,7 +22,7 @@ import java.util.List;
 public class PostController {
     private final PostService postService;
 
-    @GetMapping()
+    @GetMapping
     @Operation(summary = "Gets all posts by users.")
     public ResponseEntity<List<PostDto>> getPostsByUsers(@RequestParam(name = "users", defaultValue = "") List<Long> userIds) {
         var posts = postService.fetchPosts("createdAt", userIds);
@@ -39,7 +39,7 @@ public class PostController {
             var uri = uriBuilder.path("/api/v1/posts/{id}").buildAndExpand(postDto.getId()).toUri();
             return ResponseEntity.created(uri).body(postDto);
         }
-        catch (UserNotFoundException exception) {
+        catch (UserNotFoundException e) {
             return ResponseEntity.notFound().build();
         }
     }
@@ -61,7 +61,7 @@ public class PostController {
             postService.deletePost(id);
             return ResponseEntity.noContent().build();
         }
-        catch (PostNotFoundException exception) {
+        catch (PostNotFoundException e) {
             return ResponseEntity.notFound().build();
         }
     }
