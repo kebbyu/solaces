@@ -9,5 +9,4 @@ public interface ConnectionRepository extends JpaRepository<Connection, Long> {
     List<Connection> findByFollowerId(Long followerId);
     List<Connection> findByFollowingId(Long followingId);
     Connection findByFollowerIdAndFollowingId(Long followerId, Long followingId);
-    void deleteByFollowerIdAndFollowingId(Long followingId, Long followerId);
 }

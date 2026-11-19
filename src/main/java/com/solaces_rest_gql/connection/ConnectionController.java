@@ -1,16 +1,12 @@
 package com.solaces_rest_gql.connection;
 
 import com.solaces_rest_gql.connection.dtos.ConnectionDto;
-import com.solaces_rest_gql.connection.dtos.ConnectionUserDto;
 import com.solaces_rest_gql.connection.dtos.CreateConnectionRequest;
-import com.solaces_rest_gql.connection.dtos.DeleteConnectionRequest;
 import com.solaces_rest_gql.connection.exceptions.ConnectionExistsException;
 import com.solaces_rest_gql.connection.exceptions.ConnectionNotFoundException;
-import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

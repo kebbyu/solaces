@@ -1,14 +1,11 @@
 package com.solaces_rest_gql.connection;
 
 import com.solaces_rest_gql.connection.dtos.ConnectionDto;
-import com.solaces_rest_gql.connection.dtos.ConnectionUserDto;
 import com.solaces_rest_gql.connection.dtos.CreateConnectionRequest;
-import com.solaces_rest_gql.connection.dtos.DeleteConnectionRequest;
 import com.solaces_rest_gql.connection.exceptions.ConnectionExistsException;
 import com.solaces_rest_gql.connection.exceptions.ConnectionNotFoundException;
 import com.solaces_rest_gql.user.UserRepository;
 import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
-import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Service;
 
 import com.solaces_rest_gql.user.User;

@@ -1,6 +1,5 @@
 package com.solaces_rest_gql.connection.dtos;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
