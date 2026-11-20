@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.solaces_rest_gql.post.Post;
-import com.solaces_rest_gql.song.Song;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -59,19 +58,5 @@ public class User {
     public void removePost(Post post) {
         posts.remove(post);
         post.setUser(null);
-    }
-
-    @OneToMany(mappedBy="user")
-    @Builder.Default
-    private List<Song> songs = new ArrayList<>();
-
-    public void addSong(Song song) {
-        songs.add(song);
-        song.setUser(this);
-    }
-
-    public void removeSong(Song song) {
-        songs.remove(song);
-        song.setUser(null);
     }
 }
