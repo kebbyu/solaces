@@ -35,8 +35,6 @@ public class UserService {
     }
 
     /* Update Operations */
-    public void updateAvatar() {}
-
     @Transactional
     public UserDto updateUser(Long id, UpdateUserRequest request) {
         var user = userRepository.findById(id).orElseThrow(UserNotFoundException::new);
