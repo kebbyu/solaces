@@ -1,6 +1,5 @@
 package com.solaces_rest_gql.user;
 
-import java.util.Collections;
 import java.util.List;
 
 import com.solaces_rest_gql.user.dtos.ChangePasswordRequest;

@@ -1,7 +1,6 @@
 package com.solaces_rest_gql.user;
 
 import java.util.List;
-import java.util.Optional;
 
 import lombok.NonNull;
 import org.springframework.data.jpa.repository.EntityGraph;
