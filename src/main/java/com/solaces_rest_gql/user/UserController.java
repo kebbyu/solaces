@@ -11,13 +11,11 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 @AllArgsConstructor
@@ -26,7 +24,6 @@ import java.util.Set;
 @Tag(name = "Users")
 public class UserController {
     private final UserService userService;
-    private final UserRepository userRepository;
 
     @GetMapping
     @Operation(summary = "Gets all users in the database.")
@@ -40,51 +37,29 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
-        try {
-            var user = userService.fetchUserById(id);
-            return ResponseEntity.ok(user);
-        }
-        catch (UserNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
-
+        var user = userService.fetchUserById(id);
+        return ResponseEntity.ok(user);
     }
 
     @PostMapping
     public ResponseEntity<?> createUser(
             @Valid @RequestBody CreateUserRequest request,
             UriComponentsBuilder uriBuilder) {
-        try {
-            var userDto = userService.addUser(request);
-            var uri = uriBuilder.path("/api/v1/users/{id}").buildAndExpand(userDto.getId()).toUri();
-            return ResponseEntity.created(uri).body(userDto);
-        }
-        catch (UserEmailExistsException e) {
-            return ResponseEntity.badRequest().body(
-                Map.of("email", "Email is already registered"));
-        }
+        var userDto = userService.addUser(request);
+        var uri = uriBuilder.path("/api/v1/users/{id}").buildAndExpand(userDto.getId()).toUri();
+        return ResponseEntity.created(uri).body(userDto);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<UserDto> updateUser(@PathVariable(name = "id") Long id, @RequestBody UpdateUserRequest request) {
-        try {
-            UserDto updatedUser = userService.updateUser(id, request);
-            return ResponseEntity.ok(updatedUser);
-        }
-        catch (UserNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        UserDto updatedUser = userService.updateUser(id, request);
+        return ResponseEntity.ok(updatedUser);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        try {
-            userService.deleteUser(id);
-            return ResponseEntity.noContent().build();
-        }
-        catch (UserNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        userService.deleteUser(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{id}/change-password")
@@ -92,15 +67,7 @@ public class UserController {
         @PathVariable Long id,
         @RequestBody ChangePasswordRequest request
     ) {
-        try {
-            userService.updatePassword(id, request);
-            return ResponseEntity.noContent().build();
-        }
-        catch (UserNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
-        catch (UserPasswordMismatchException e) {
-            return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
-        }
+        userService.updatePassword(id, request);
+        return ResponseEntity.noContent().build();
     }
 }

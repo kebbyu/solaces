@@ -3,8 +3,6 @@ package com.solaces_rest_gql.post;
 import com.solaces_rest_gql.post.dtos.CreatePostRequest;
 import com.solaces_rest_gql.post.dtos.PostDto;
 import com.solaces_rest_gql.post.dtos.UpdatePostRequest;
-import com.solaces_rest_gql.post.exceptions.PostNotFoundException;
-import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -34,35 +32,20 @@ public class PostController {
         @Valid @RequestBody CreatePostRequest request,
         UriComponentsBuilder uriBuilder
     ) {
-        try {
-            var postDto = postService.addPost(request);
-            var uri = uriBuilder.path("/api/v1/posts/{id}").buildAndExpand(postDto.getId()).toUri();
-            return ResponseEntity.created(uri).body(postDto);
-        }
-        catch (UserNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        var postDto = postService.addPost(request);
+        var uri = uriBuilder.path("/api/v1/posts/{id}").buildAndExpand(postDto.getId()).toUri();
+        return ResponseEntity.created(uri).body(postDto);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PostDto> updatePost(@PathVariable(name = "id") Long id, @RequestBody UpdatePostRequest request) {
-        try {
-            PostDto updatedPost = postService.updatePost(id, request);
-            return ResponseEntity.ok(updatedPost);
-        }
-        catch (PostNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        PostDto updatedPost = postService.updatePost(id, request);
+        return ResponseEntity.ok(updatedPost);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePost(@PathVariable Long id) {
-        try {
-            postService.deletePost(id);
-            return ResponseEntity.noContent().build();
-        }
-        catch (PostNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        postService.deletePost(id);
+        return ResponseEntity.noContent().build();
     }
 }

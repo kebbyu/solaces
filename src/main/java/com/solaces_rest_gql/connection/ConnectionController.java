@@ -2,8 +2,6 @@ package com.solaces_rest_gql.connection;
 
 import com.solaces_rest_gql.connection.dtos.ConnectionDto;
 import com.solaces_rest_gql.connection.dtos.CreateConnectionRequest;
-import com.solaces_rest_gql.connection.exceptions.ConnectionExistsException;
-import com.solaces_rest_gql.connection.exceptions.ConnectionNotFoundException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -39,23 +37,14 @@ public class ConnectionController {
 
     @PostMapping
     public ResponseEntity<ConnectionDto> createConnection(@Valid @RequestBody CreateConnectionRequest request, UriComponentsBuilder uriBuilder) {
-        try {
-            var connectionDto = connectionService.addConnection(request);
-            var uri = uriBuilder.path("/api/v1/connections/{id}").buildAndExpand(connectionDto.getId()).toUri();
-            return ResponseEntity.created(uri).body(connectionDto);
-        }
-        catch (ConnectionExistsException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
+        var connectionDto = connectionService.addConnection(request);
+        var uri = uriBuilder.path("/api/v1/connections/{id}").buildAndExpand(connectionDto.getId()).toUri();
+        return ResponseEntity.created(uri).body(connectionDto);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteConnection(@Valid @PathVariable Long id) {
-        try {
-            connectionService.removeConnection(id);
-            return ResponseEntity.noContent().build();
-        } catch (ConnectionNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        }
+        connectionService.removeConnection(id);
+        return ResponseEntity.noContent().build();
     }
 }

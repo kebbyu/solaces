@@ -1,5 +1,6 @@
 package com.solaces_rest_gql.user;
 
+import java.util.Collections;
 import java.util.List;
 
 import com.solaces_rest_gql.user.dtos.ChangePasswordRequest;
@@ -10,6 +11,7 @@ import com.solaces_rest_gql.user.exceptions.UserEmailExistsException;
 import com.solaces_rest_gql.user.exceptions.UserNotFoundException;
 import com.solaces_rest_gql.user.exceptions.UserPasswordMismatchException;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -20,6 +22,7 @@ import lombok.AllArgsConstructor;
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
     /* Fetch Operations */
     public List<UserDto> fetchAllUsers(String sort) {
@@ -58,6 +61,7 @@ public class UserService {
             throw new UserEmailExistsException();
         }
         var user = userMapper.toEntity(request);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
         return userMapper.toDto(user);
     }

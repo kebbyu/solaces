@@ -1,8 +1,9 @@
-# Solaces Backend
-This is the backend service for Solaces web application.
+# Solaces
+This is a working skeleton for a social media backends handling simple CRUD operations for Users, Posts, and Connections (where Users add each-others as friends) with barebone security setup.
 
 ## Tech Stack
-- SpringBoot
+- Spring Boot
+- Spring Security
 - MySQL
 - JDK 21
 

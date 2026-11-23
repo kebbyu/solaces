@@ -1,4 +1,4 @@
-package com.solaces_rest_gql.validation;
+package com.solaces_rest_gql.global.validations;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

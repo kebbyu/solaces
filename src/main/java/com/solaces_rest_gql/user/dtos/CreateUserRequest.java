@@ -1,5 +1,6 @@
 package com.solaces_rest_gql.user.dtos;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -14,5 +15,6 @@ public class CreateUserRequest {
     String password;
     @NotBlank(message="Email is required")
     @Size(max=255, message="Email must be less than 255 characters")
+    @Email
     String email;
 }

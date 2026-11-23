@@ -1,6 +1,7 @@
 package com.solaces_rest_gql.user.dtos;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
