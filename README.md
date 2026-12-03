@@ -1,5 +1,5 @@
 # Solaces
-This is a working skeleton for a social media backends handling simple CRUD operations for Users, Posts, and Connections (where Users add each-others as friends) with barebone security setup.
+This is a working non-production skeleton for a social media back-ends handling simple CRUD operations for Users, Posts, and Connections (where Users add each-others as friends) with barebone security setup for login and logout.
 
 ## Tech Stack
 - Spring Boot
