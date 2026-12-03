@@ -1,4 +1,4 @@
-package com.solaces_rest_gql.authentication;
+package com.solaces_rest_gql.auth;
 
 import com.solaces_rest_gql.user.UserRepository;
 import lombok.AllArgsConstructor;

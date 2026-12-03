@@ -1,4 +1,4 @@
-package com.solaces_rest_gql.authentication.dtos;
+package com.solaces_rest_gql.auth.dtos;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

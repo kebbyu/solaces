@@ -1,2 +1,5 @@
 spring:
     profiles.active: dev
+    jwt:
+        accessTokenExpiration: 900 #15m
+        refreshTokenExpiration: 604800 #7d
