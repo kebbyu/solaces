@@ -32,12 +32,6 @@ public class JwtService {
         return generateToken(user, jwtConfig.getAccessTokenExpiration());
     }
 
-    public Jwt generateRefreshToken(Jwt jwt) {
-        var userId = jwt.getUserId();
-        var user = userRepository.findById(userId).orElseThrow(UserNotFoundException::new);
-        return generateToken(user, jwtConfig.getRefreshTokenExpiration());
-    }
-
     public Jwt generateRefreshToken(LoginRequest request) {
         var user = userRepository.findByEmail(request.getEmail());
         if (user == null) {
